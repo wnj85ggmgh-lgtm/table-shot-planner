@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Table Shot Planner</title>
+<link rel="stylesheet" href="./style.css">
+<main>
+<h1>Table Shot Planner</h1>
+<p>Place two balls and pick a pocket to see the geometry of a direct pool shot. No camera, account, or uploads.</p>
+<div class="tools" aria-label="Place a ball">
+<button type="button" data-place="cue" aria-pressed="true">Cue ball</button>
+<button type="button" data-place="object" aria-pressed="false">Object ball</button>
+<button type="button" data-place="obstacle" aria-pressed="false">Add blocker</button>
+<button type="button" id="undo">Undo blocker</button>
+<button type="button" id="reset">Reset</button>
+</div>
+<svg id="table" viewBox="-3 -3 106 56" role="img" aria-label="Pool table diagram. Use the position controls below to place balls without a pointer."></svg>
+<div class="tools">
+<label>Pocket <select id="pocket" aria-label="Target pocket"></select></label>
+<span>Or adjust positions with the fields below.</span>
+</div>
+<fieldset><legend>Ball positions (inches)</legend>
+<label>Cue x <input type="number" id="cx" step=".1"></label><label>Cue y <input type="number" id="cy" step=".1"></label>
+<label>Object x <input type="number" id="ox" step=".1"></label><label>Object y <input type="number" id="oy" step=".1"></label>
+</fieldset>
+<fieldset><legend>Blocker position (optional)</legend>
+<label>Blocker x <input type="number" id="bx" step=".1" value="55"></label><label>Blocker y <input type="number" id="by" step=".1" value="24"></label>
+<button id="block" type="button">Place blocker</button>
+</fieldset>
+<p id="status" role="status" aria-live="polite"></p>
+<p class="note">Idealized 100 × 50 in table, 2.25 in balls. Ignores spin, throw, speed, and pocket-jaw geometry. It does not predict a make.</p>
+</main>
+<script type="module" src="./ui.mjs"></script>
+</html>
